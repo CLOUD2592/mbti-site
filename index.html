@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI 검사 사이트</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 네비게이션 바 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>MBTI 검사</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">홈</a>
+                <a href="#test" class="nav-link">MBTI 검사</a>
+                <a href="#compatibility" class="nav-link">궁합 확인</a>
+                <a href="#profile" class="nav-link" id="profile-link" style="display: none;">프로필</a>
+                <a href="#admin" class="nav-link" id="admin-link" style="display: none;">관리자</a>
+                <button class="nav-btn" id="login-btn">로그인</button>
+                <button class="nav-btn" id="logout-btn" style="display: none;">로그아웃</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 메인 컨텐츠 -->
+    <main>
+        <!-- 홈 섹션 -->
+        <section id="home" class="section">
+            <div class="container">
+                <div class="hero">
+                    <h1>당신의 MBTI를 알아보세요</h1>
+                    <p>과학적이고 정확한 MBTI 검사로 자신을 이해하고, 다른 사람과의 궁합도 확인해보세요.</p>
+                    <button class="cta-btn" onclick="scrollToSection('test')">검사 시작하기</button>
+                </div>
+                <div class="features">
+                                         <div class="feature-card">
+                         <h3>🔍 정확한 검사</h3>
+                         <p>28개의 핵심 질문으로 정확한 MBTI를 측정합니다.</p>
+                         <button class="feature-btn" onclick="scrollToSection('test')">검사 시작</button>
+                     </div>
+                    <div class="feature-card">
+                        <h3>💕 궁합 확인</h3>
+                        <p>이름과 MBTI를 기반으로 한 궁합을 확인할 수 있습니다.</p>
+                        <button class="feature-btn" onclick="scrollToSection('compatibility')">궁합 확인</button>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📊 상세 분석</h3>
+                        <p>개인별 성격 특성과 관계 조언을 제공합니다.</p>
+                        <button class="feature-btn" onclick="scrollToSection('test')">자세히 보기</button>
+                    </div>
+                    <div class="feature-card">
+                        <h3>👥 커뮤니티</h3>
+                        <p>같은 MBTI 유형의 사람들과 소통하고 경험을 공유하세요.</p>
+                        <button class="feature-btn" onclick="alert('커뮤니티 기능은 준비 중입니다!')">준비 중</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 로그인/회원가입 모달 -->
+        <div id="auth-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="showTab('login')">로그인</button>
+                    <button class="tab-btn" onclick="showTab('register')">회원가입</button>
+                </div>
+                
+                <!-- 로그인 폼 -->
+                <div id="login-form" class="auth-form">
+                    <h2>로그인</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="login-email">이메일</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">비밀번호</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">로그인</button>
+                    </form>
+                    
+                </div>
+
+                <!-- 회원가입 폼 -->
+                <div id="register-form" class="auth-form" style="display: none;">
+                    <h2>회원가입</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label for="register-name">이름</label>
+                            <input type="text" id="register-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">이메일</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">비밀번호</label>
+                            <input type="password" id="register-password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">회원가입</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- MBTI 검사 섹션 -->
+        <section id="test" class="section">
+            <div class="container">
+                <h2>MBTI 검사</h2>
+                <div id="test-container">
+                                         <div id="test-intro" class="test-intro">
+                         <h3>검사 안내</h3>
+                         <p>총 28개의 질문에 답변해주세요. 각 질문은 당신의 성향을 파악하는데 도움이 됩니다.</p>
+                         <p>5가지 답변 옵션 중에서 가장 적합한 것을 선택해주세요.</p>
+                         <p>진실되게 답변할수록 더 정확한 결과를 얻을 수 있습니다.</p>
+                         <button class="start-btn" onclick="startTest()">검사 시작</button>
+                     </div>
+                    
+                                         <div id="test-questions" class="test-questions" style="display: none;">
+                         <div class="progress-container">
+                             <div class="progress-text" id="progress-text">1 / 28 (4%)</div>
+                             <div class="progress-bar">
+                                 <div class="progress-fill" id="progress-fill"></div>
+                             </div>
+                         </div>
+                         <div class="question-container">
+                             <h3 id="question-text"></h3>
+                             <div class="options" id="options-container">
+                                 <!-- 5개 옵션 버튼이 동적으로 생성됩니다 -->
+                             </div>
+                         </div>
+                         <div class="navigation">
+                             <button class="nav-btn" id="prev-btn" onclick="previousQuestion()" disabled>이전</button>
+                             <button class="nav-btn" id="next-btn" onclick="nextQuestion()">다음</button>
+                         </div>
+                     </div>
+
+                    <div id="test-result" class="test-result" style="display: none;">
+                        <h3>검사 결과</h3>
+                        <div class="result-content">
+                            <div class="mbti-type" id="result-mbti"></div>
+                            <div class="mbti-description" id="result-description"></div>
+                            <div class="mbti-details">
+                                <div class="detail-section">
+                                    <h4>강점</h4>
+                                    <ul id="result-strengths"></ul>
+                                </div>
+                                <div class="detail-section">
+                                    <h4>약점</h4>
+                                    <ul id="result-weaknesses"></ul>
+                                </div>
+                                <div class="detail-section">
+                                    <h4>직업 추천</h4>
+                                    <ul id="result-career"></ul>
+                                </div>
+                                <div class="detail-section">
+                                    <h4>관계 조언</h4>
+                                    <p id="result-relationship"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="save-btn" onclick="saveResult()">결과 저장</button>
+                        <button class="share-btn" onclick="shareResult()">결과 공유</button>
+                        <button class="retake-btn" onclick="retakeTest()">다시 검사하기</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 궁합 확인 섹션 -->
+        <section id="compatibility" class="section">
+            <div class="container">
+                <h2>궁합 확인</h2>
+                <div class="compatibility-container">
+                    <div class="compatibility-form">
+                        <h3>이름 궁합 확인</h3>
+                        <form onsubmit="checkNameCompatibility(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name1">첫 번째 사람</label>
+                                    <input type="text" id="name1" placeholder="이름" required>
+                                    <select id="mbti1" required>
+                                        <option value="">MBTI 선택</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="name2">두 번째 사람</label>
+                                    <input type="text" id="name2" placeholder="이름" required>
+                                    <select id="mbti2" required>
+                                        <option value="">MBTI 선택</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="submit-btn">궁합 확인하기</button>
+                        </form>
+                    </div>
+                    
+                    <div id="compatibility-result" class="compatibility-result" style="display: none;">
+                        <h3>궁합 결과</h3>
+                        <div class="compatibility-score">
+                            <div class="score-circle">
+                                <span id="compatibility-percentage">0%</span>
+                            </div>
+                            <p id="compatibility-description"></p>
+                        </div>
+                        <div class="compatibility-details">
+                            <div class="detail-section">
+                                <h4>잘 맞는 점</h4>
+                                <ul id="compatibility-strengths"></ul>
+                            </div>
+                            <div class="detail-section">
+                                <h4>주의할 점</h4>
+                                <ul id="compatibility-challenges"></ul>
+                            </div>
+                            <div class="detail-section">
+                                <h4>관계 조언</h4>
+                                <p id="compatibility-advice"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 프로필 섹션 -->
+        <section id="profile" class="section">
+            <div class="container">
+                <h2>내 프로필</h2>
+                <div id="profile-content" class="profile-content">
+                    <div class="profile-info">
+                        <h3>기본 정보</h3>
+                        <p><strong>이름:</strong> <span id="profile-name"></span></p>
+                        <p><strong>이메일:</strong> <span id="profile-email"></span></p>
+                        <p><strong>MBTI:</strong> <span id="profile-mbti"></span></p>
+                        <p><strong>가입일:</strong> <span id="profile-created"></span></p>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="action-btn" onclick="editProfile()">프로필 수정</button>
+                        <button class="action-btn" onclick="deleteAccount()">계정 삭제</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+                 <!-- 관리자 섹션 (관리자만 표시) -->
+         <section id="admin" class="section" style="display: none;">
+             <div class="container">
+                 <h2>관리자 페이지</h2>
+                 <div class="admin-container">
+                     <div class="admin-tabs">
+                         <button class="admin-tab active" onclick="showAdminTab('users')">사용자 관리</button>
+                         <button class="admin-tab" onclick="showAdminTab('tests')">검사 결과</button>
+                         <button class="admin-tab" onclick="showAdminTab('compatibility')">궁합 기록</button>
+                     </div>
+                     
+                                           <div id="admin-users" class="admin-content">
+                          <h3>사용자 목록</h3>
+                          <div class="admin-table">
+                              <table>
+                                  <thead>
+                                      <tr>
+                                          <th>이름</th>
+                                          <th>이메일</th>
+                                          <th>가입일</th>
+                                          <th>MBTI</th>
+                                      </tr>
+                                  </thead>
+                                  <tbody id="users-table-body">
+                                  </tbody>
+                              </table>
+                          </div>
+                      </div>
+                     
+                                           <div id="admin-tests" class="admin-content" style="display: none;">
+                          <h3>검사 결과 통계</h3>
+                          <div class="stats-container">
+                              <div class="stat-card">
+                                  <h4>총 검사 수</h4>
+                                  <span id="total-tests">0</span>
+                              </div>
+                              <div class="stat-card">
+                                  <h4>가장 많은 MBTI</h4>
+                                  <span id="most-common-mbti">-</span>
+                              </div>
+                          </div>
+                          <div class="mbti-chart" id="mbti-chart"></div>
+                          <div class="admin-table">
+                              <table>
+                                  <thead>
+                                      <tr>
+                                          <th>사용자명</th>
+                                          <th>이메일</th>
+                                          <th>MBTI 유형</th>
+                                          <th>검사일</th>
+                                      </tr>
+                                  </thead>
+                                  <tbody id="tests-table-body">
+                                  </tbody>
+                              </table>
+                          </div>
+                          <div id="mbti-stats"></div>
+                      </div>
+                     
+                                           <div id="admin-compatibility" class="admin-content" style="display: none;">
+                          <h3>궁합 확인 기록</h3>
+                          <div class="admin-table">
+                              <table>
+                                  <thead>
+                                      <tr>
+                                          <th>사용자명</th>
+                                          <th>이메일</th>
+                                          <th>사용자 1</th>
+                                          <th>사용자 2</th>
+                                          <th>궁합 점수</th>
+                                          <th>확인일</th>
+                                      </tr>
+                                  </thead>
+                                  <tbody id="compatibility-table-body">
+                                  </tbody>
+                              </table>
+                          </div>
+                      </div>
+                 </div>
+             </div>
+         </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="container">
+            <p>MBTI 검사 사이트 만든이:인스타 h_07hn</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
